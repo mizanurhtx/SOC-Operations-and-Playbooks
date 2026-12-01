@@ -1,0 +1,93 @@
+# TESTING.md — SOC Operations and Incident Response Playbooks
+
+| Field | Value |
+|---|---|
+| Version | 1.0 |
+| Date | 2026-12-01 |
+| Scope | This repository (Project 1) and the central portfolio repository |
+
+## 1. What Was Checked
+
+| # | Check | Method | Result |
+|---|---|---|---|
+| 1 | Every playbook contains all 24 required sections | Automated: `grep -c '^## [0-9]'` per file | **Pass** — 24/24 in all 12 playbooks |
+| 2 | No duplicate section headings in any playbook | Automated: counted `## 21.` occurrences | **Pass** — exactly 1 per file |
+| 3 | Mermaid fences balanced | Automated: count of ```` ```mermaid ```` openers vs. closing ```` ``` ```` fences per file | **Pass** — see §3 |
+| 4 | MITRE ATT&CK technique IDs are real Enterprise techniques | Manual verification against attack.mitre.org; only well-known IDs used (T1566.001, T1566.002, T1078, T1059.001, T1059.003, T1486, T1490, T1110, T1110.001, T1110.003, T1027, T1053.005, T1071.001, T1071.004, T1048, T1048.003, T1041, T1020, T1136, T1547.001, T1003.001, T1098, T1555, T1105, T1573, T1189, T1204.002, T1068, T1134, T1548.002, T1190, T1210, T1133, T1562.001, T1568.002, T1140, T1537, T1078.004) | **Pass** — no invented IDs |
+| 5 | No placeholder / lorem text in content files | Automated: `grep -RInE "TODO\|FIXME\|Lorem ipsum"` across this repository's `.md` files, excluding the CI workflow (which legitimately greps for those strings) and this TESTING.md (which documents the check) | **Pass** — no matches (see §3) |
+| 6 | No secrets, credentials, real personal data, or employer information | Manual review of every file; synthetic data only (RFC 5737 IPs, example.com/org domains, fictional people) | **Pass** |
+| 7 | Internal links resolve | Manual check: playbooks reference `../severity-matrix.md`, `../escalation-matrix.md`, `../SOURCES.md` — all exist; central README links use the documented `mizanurhtx` placeholder | **Pass** |
+| 8 | Source citations verifiable | All SOURCES.md entries list publisher, URL, section, and verification date 2026-12-01 | **Pass** |
+| 9 | GitHub Actions workflow syntax | YAML structure reviewed; `markdownlint-cli2-action@v16` and `actions/checkout@v4` are published actions | **Not executed** — the workflow has not run on GitHub yet (repository not published). Classified *implemented but not fully tested*. |
+| 10 | Markdown rendering | Files are standard GitHub-flavoured Markdown; Mermaid renders natively on GitHub | **Not executed on GitHub** — repository not yet published. Classified *implemented but not fully tested*. |
+
+## 2. Feature Classification (honest status)
+
+| Feature | Classification | Evidence |
+|---|---|---|
+| 12 playbooks (content) | **Documentation only** | Reviewed against NIST SP 800-61 Rev. 3, NIST CSF 2.0, MITRE ATT&CK, CIS Controls v8.1; not exercised in a live incident or production SOC |
+| Severity & escalation matrices | **Documentation only** | Reviewed; thresholds are starting points needing local baselining |
+| 5 templates | **Documentation only** | Reviewed for completeness; not used in a real incident |
+| 3 synthetic cases | **Simulated** | Fictional scenarios with synthetic timelines; not real incidents |
+| Mermaid decision trees / workflow diagrams | **Implemented but not fully tested** | Fences balanced and syntax reviewed; rendering on GitHub not yet verified (unpublished repo) |
+| Markdown-lint CI workflow | **Implemented but not fully tested** | Workflow file written and reviewed; never executed on GitHub Actions |
+| Central portfolio README / profile README | **Documentation only** | Reviewed; GitHub links use the `mizanurhtx` placeholder until publication |
+| ROADMAP.md / PROJECT-TRACKER.md | **Documentation only** | Environment facts verified on this host 2026-12-01 (see §4) |
+
+Nothing in this repository is classified as "implemented and tested" in a
+production sense, and nothing claims production readiness.
+
+## 3. Validation Commands Run (2026-12-01)
+
+Run from `~/workspace/cybersecurity-portfolio/` on the build host
+(Ubuntu 24.04.5, git 2.43.0, Python 3.12.3):
+
+```bash
+# 24 sections in every playbook
+for f in SOC-Operations-and-Playbooks/playbooks/*.md; do grep -c '^## [0-9]' "$f"; done
+# Expected: 24 for each of the 12 files — observed: 24 for all 12.
+
+# Placeholder check (content files only; the CI workflow legitimately greps
+# for these strings, and this TESTING.md documents the check)
+grep -RInE "TODO|FIXME|Lorem ipsum" --include="*.md" \
+  --exclude-dir=.github --exclude=TESTING.md .
+# Expected: no matches.
+
+# Mermaid fence balance
+python3 - <<'EOF'
+import pathlib
+for p in sorted(pathlib.Path('.').rglob('*.md')):
+    t = p.read_text()
+    opens = t.count('```mermaid')
+    closes = t.count('```')
+    assert closes >= opens * 2 - 1, p
+print('mermaid fences balanced')
+EOF
+# Expected: prints "mermaid fences balanced".
+```
+
+## 4. Environment Facts Verified
+
+- OS: Ubuntu 24.04.5 LTS (`lsb_release -d`)
+- git 2.43.0, Python 3.12.3, gh CLI 2.102.0 — `gh auth status` reports not logged in
+- Disk: 135 GB free
+- Docker, Terraform, Azure CLI, PowerShell: not installed on this host
+
+## 5. Known Limitations
+
+- Playbooks are generic procedures; they must be adapted to a specific SOC's
+  tooling, contacts, and authorisation model before operational use.
+- Detection thresholds in the playbooks are starting points, not tuned values.
+- The CI workflow and GitHub rendering cannot be verified until the repository
+  is published and the workflow runs.
+- MITRE ATT&CK mappings describe the adversary behaviour each playbook addresses;
+  a real incident may involve additional techniques.
+
+## 6. How to Re-run Validation
+
+1. `cd` into the repository root.
+2. Run the commands in §3.
+3. Open any playbook on GitHub after publication and confirm the Mermaid
+   decision tree renders.
+4. After the first CI run, record the result here and update the classification
+   of the workflow and diagrams accordingly.

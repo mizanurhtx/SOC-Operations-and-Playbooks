@@ -1,0 +1,22 @@
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (none in this repo today; kept for future tooling)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Evidence and local working files — never commit real evidence
+evidence/
+*.eml
+*.msg
+*.pcap
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+credentials*.json

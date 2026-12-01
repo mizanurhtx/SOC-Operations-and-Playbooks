@@ -1,0 +1,33 @@
+name: Markdown Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Lint Markdown files
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: "**/*.md"
+
+  check-placeholders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fail on TODO / placeholder text
+        run: |
+          if grep -RInE "TODO|FIXME|Lorem ipsum|XXX" --include="*.md" . ; then
+            echo "Placeholder text found — see matches above."
+            exit 1
+          fi
+          echo "No placeholder text found."

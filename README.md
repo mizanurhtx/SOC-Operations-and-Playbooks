@@ -64,6 +64,11 @@ flowchart TD
     K --> L[Update detection / playbook]
 ```
 
+![Alert-to-closure workflow](docs/images/workflow.png)
+
+*The same diagram rendered as an image, for readers whose viewer does not
+render Mermaid. The Mermaid source above is the source of truth.*
+
 No software is required to use the playbooks. They are Markdown procedures designed
 to sit alongside whatever SIEM, EDR, email gateway, and identity provider the SOC
 actually runs. Tool names in the playbooks (for example Proofpoint, CrowdStrike
@@ -116,6 +121,11 @@ SOC-Operations-and-Playbooks/
 │   └── case-03-business-email-compromise.md
 ├── diagrams/
 │   └── incident-response-workflow.md
+├── docs/
+│   └── images/
+│       ├── workflow.png       # §5 workflow diagram, rendered from Mermaid
+│       ├── decision-tree.png  # Playbook 01 decision tree, rendered from Mermaid
+│       └── tests.png          # playbook_check.py + pytest output (real run)
 ├── tools/
 │   ├── playbook_check.py
 │   └── check_structure.py
@@ -169,10 +179,32 @@ team the initial alert and timeline, and have them work the matching playbook.
 ## 11. Screenshots or Diagrams
 
 Diagrams are Mermaid flowcharts embedded in the playbooks and in
-`diagrams/incident-response-workflow.md`. They render on GitHub. There are no
-screenshots: screenshots of a SOC console would show either a real environment
-(which must not be published) or a fabricated one (which must not be presented
-as real). The synthetic cases are text timelines, not screenshots.
+`diagrams/incident-response-workflow.md`. They render on GitHub, and the two
+below are also saved as images in `docs/images/` for viewers that do not
+render Mermaid. There are no screenshots of a SOC console: a screenshot
+would show either a real environment (which must not be published) or a
+fabricated one (which must not be presented as real). The synthetic cases
+are text timelines, not screenshots. The test output below is a real run,
+captured 2026-12-01.
+
+### Alert-to-closure workflow (§5)
+
+![Alert-to-closure workflow](docs/images/workflow.png)
+
+### Playbook 01 decision tree — phishing email investigation
+
+![Phishing investigation decision tree](docs/images/decision-tree.png)
+
+*Rendered verbatim from the Mermaid decision tree in
+`playbooks/01-phishing-email-investigation.md` §15. Every playbook has the
+same style of decision tree; this one is shown as the example.*
+
+### Validation output (real run)
+
+![playbook_check.py 12/12 and pytest 7 passed](docs/images/tests.png)
+
+*`python tools/playbook_check.py` (12/12 playbooks passed) and
+`python -m pytest tests/ -q` (7 passed), run 2026-12-01.*
 
 ### Incident lifecycle (NIST SP 800-61 Rev. 3)
 

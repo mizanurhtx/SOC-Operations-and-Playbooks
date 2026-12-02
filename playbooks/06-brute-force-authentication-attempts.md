@@ -122,17 +122,22 @@ privileged / critical?}
 
 ## 16. Containment Procedure
 
-
+- Block the attacking source IPs at the firewall and, where the IdP supports it, in sign-in policy.
+- Lock any account the attacker got into and force a password reset; a successful login after brute forcing is an account compromise (Playbook 07).
+- If the attack is against an internet-facing service, rate-limit or temporarily geo-block the endpoint.
+- Confirm legitimate users can still sign in before closing containment — a block that locks out the business is a second incident.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove any attacker persistence if a login succeeded (see Playbook 07).', 'Fix the root cause if a misconfigured client caused the noise, so the signal stays clean.']
+- Remove any attacker persistence if a login succeeded (see Playbook 07).
+- Fix the root cause if a misconfigured client caused the noise, so the signal stays clean.
 
 ## 18. Recovery Procedure
 
-- ['Confirm legitimate users can sign in and locked accounts are restored.', 'Monitor the service for repeat attacks from new source IPs for 7 days.']
+- Confirm legitimate users can sign in and locked accounts are restored.
+- Monitor the service for repeat attacks from new source IPs for 7 days.
 
 ## 19. Escalation Requirements
 
@@ -154,7 +159,6 @@ Notify the owners of targeted accounts if resets are forced. Notify service owne
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -165,22 +169,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Review the account lockout policy: too loose and spraying works, too tight and the attacker locks out your users for you.
+- Enforce MFA on every internet-facing logon, and consider geo-blocking for admin accounts.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

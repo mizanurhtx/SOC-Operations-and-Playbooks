@@ -14,6 +14,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Lint Markdown files
+        # Config in .markdownlint.json: MD013 (80-char line limit) and MD060
+        # (table pipe spacing) are off — this repo's tables and source URLs
+        # do not fit an 80-column limit, and the tables render fine on GitHub.
         uses: DavidAnson/markdownlint-cli2-action@v16
         with:
           globs: "**/*.md"
@@ -25,8 +28,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fail on TODO / placeholder text
+        # TESTING.md is excluded: it documents this check and quotes the
+        # pattern strings, which would otherwise trip the grep itself.
         run: |
-          if grep -RInE "TODO|FIXME|Lorem ipsum|XXX" --include="*.md" . ; then
+          if grep -RInE "TODO|FIXME|Lorem ipsum|XXX" --include="*.md" --exclude=TESTING.md . ; then
             echo "Placeholder text found — see matches above."
             exit 1
           fi

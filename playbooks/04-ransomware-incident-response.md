@@ -127,17 +127,25 @@ flowchart TD
 
 ## 16. Containment Procedure
 
-
+- Isolate every affected host via EDR and, with incident-commander approval, segment the network around them — do this before scoping is finished.
+- Disable exposed remote-access paths the ransomware may have used (VPN, RDP) until the entry point is known.
+- Preserve the ransom note and one encrypted sample for evidence; do not delete them during cleanup.
+- Do not pay a ransom and do not contact the attacker without executive leadership and legal counsel approval.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove attacker persistence and any remaining ransomware binaries from affected hosts.', 'Remove attacker-created accounts and reset all credentials that may have been exposed, including service accounts.', 'Confirm the initial-access vector is closed (patch, disable exposed service, reset phished credentials).']
+- Remove attacker persistence and any remaining ransomware binaries from affected hosts.
+- Remove attacker-created accounts and reset all credentials that may have been exposed, including service accounts.
+- Confirm the initial-access vector is closed (patch, disable exposed service, reset phished credentials).
 
 ## 18. Recovery Procedure
 
-- ['Rebuild affected hosts from known-good images; do not decrypt in place.', 'Restore data only from backups verified clean and not accessible to the attacker during the incident.', 'Verify restored systems with EDR scans and integrity checks before returning to production.', 'Monitor for re-infection for at least 14 days.']
+- Rebuild affected hosts from known-good images; do not decrypt in place.
+- Restore data only from backups verified clean and not accessible to the attacker during the incident.
+- Verify restored systems with EDR scans and integrity checks before returning to production.
+- Monitor for re-infection for at least 14 days.
 
 ## 19. Escalation Requirements
 
@@ -159,7 +167,6 @@ Internal updates go through the incident commander on a fixed cadence. External 
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -170,22 +177,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Test a backup restore for the affected service, end to end, and record how long it actually takes.
+- Review network segmentation: the ransomware should not have been able to reach the file server from a workstation.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

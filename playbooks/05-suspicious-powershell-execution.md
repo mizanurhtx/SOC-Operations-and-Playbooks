@@ -124,17 +124,22 @@ download / execution?}
 
 ## 16. Containment Procedure
 
-
+- Kill the PowerShell process tree on the affected host and isolate the host via EDR.
+- Remove any persistence the script created: scheduled tasks, run keys, services, and files in Temp / AppData.
+- Block the domains or IPs the script reached out to at the firewall and proxy.
+- If the script ran from a shared location, check every host that mounts it before reconnecting the first one.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove downloaded files, persistence (scheduled tasks, run keys, services), and any dropped tools.', 'Remove any malicious scripts from shared locations if the script was distributed.']
+- Remove downloaded files, persistence (scheduled tasks, run keys, services), and any dropped tools.
+- Remove any malicious scripts from shared locations if the script was distributed.
 
 ## 18. Recovery Procedure
 
-- ['Confirm the host is clean via EDR scan and a review of subsequent PowerShell telemetry.', 'Restore the host to the network after SOC sign-off; monitor PowerShell activity on the host for 72 hours.']
+- Confirm the host is clean via EDR scan and a review of subsequent PowerShell telemetry.
+- Restore the host to the network after SOC sign-off; monitor PowerShell activity on the host for 72 hours.
 
 ## 19. Escalation Requirements
 
@@ -156,7 +161,6 @@ If the script was a legitimate admin task, tell the owner what was flagged and w
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -167,22 +171,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Confirm Script Block Logging and Module Logging are on for the affected hosts; without them the next PowerShell incident is guesswork.
+- Consider Constrained Language Mode for standard users who do not need full PowerShell.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

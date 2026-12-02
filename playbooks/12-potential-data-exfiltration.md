@@ -127,17 +127,24 @@ evidenced?}
 
 ## 16. Containment Procedure
 
-
+- Block the destination at the firewall and proxy, and revoke any sharing links or external access granted to the data.
+- Disable the account if it was compromised, and isolate the host it ran from.
+- Preserve the transfer logs (proxy, firewall, cloud audit) before they roll over — they are the evidence for what left.
+- Tell legal counsel and the privacy officer at once if regulated or customer data is involved; do not notify affected people until legal advises.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove the exfiltration mechanism (malware, unauthorised sync tool, malicious script).', 'Revoke sharing links and external access granted to the data.', 'Reset credentials if the account was compromised.']
+- Remove the exfiltration mechanism (malware, unauthorised sync tool, malicious script).
+- Revoke sharing links and external access granted to the data.
+- Reset credentials if the account was compromised.
 
 ## 18. Recovery Procedure
 
-- ['Confirm no further transfers occur from the account or host.', 'Work with data owners to assess harm and, on legal advice, notify affected individuals / regulators.', 'Restore the account only after SOC and HR / legal sign-off where applicable.']
+- Confirm no further transfers occur from the account or host.
+- Work with data owners to assess harm and, on legal advice, notify affected individuals / regulators.
+- Restore the account only after SOC and HR / legal sign-off where applicable.
 
 ## 19. Escalation Requirements
 
@@ -159,7 +166,6 @@ Do not discuss suspected exfiltration in open channels. Updates go to the incide
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -170,22 +176,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Review DLP policy for the data type involved — the transfer in this incident should have been blocked or alerted, not discovered afterwards.
+- Check cloud sharing defaults: links should expire and require sign-in unless there is a reason otherwise.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

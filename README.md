@@ -80,7 +80,7 @@ Falcon, Cisco Umbrella) are examples of the *class* of tool, not a requirement.
 
 ## 7. Repository Structure
 
-```
+```text
 SOC-Operations-and-Playbooks/
 ├── README.md
 ├── LICENSE
@@ -216,7 +216,7 @@ Last run (2026-12-01): `12/12 playbooks passed`, pytest `7 passed`.
 `.github/workflows/ci.yml`: `tools/check_structure.py` verifies all 12
 playbooks still have the 24 required sections, in order. A separate
 `markdown-lint.yml` workflow lints the Markdown and fails on placeholder
-text (TODO, FIXME, Lorem ipsum). Run the structure check locally with:
+text (to-do markers, filler text). Run the structure check locally with:
 
 ```bash
 python tools/check_structure.py
@@ -247,9 +247,9 @@ python tools/check_structure.py
 
 - [ ] Tabletop-exercise facilitator guides for each of the 3 synthetic cases.
 - [ ] Playbook 13: insider-threat investigation.
-- [ ] Playbook 14: cloud-specific incident response (ties to Project 5).
+- [ ] Playbook 14: cloud-specific incident response (ties to the Azure Cloud Security Lab repo).
 - [ ] Cross-references from each playbook to the matching Sigma detection in
-      Project 2 (SIEM Detection Engineering) once that project is built.
+      the SIEM Detection Engineering repo (published 2026-12-01).
 - [ ] Annual review cycle: re-verify MITRE mappings and source links.
 
 ## 16. References

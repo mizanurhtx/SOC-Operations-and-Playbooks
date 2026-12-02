@@ -126,17 +126,24 @@ or DC involved?}
 
 ## 16. Containment Procedure
 
-
+- Isolate the affected host via EDR and kill the process that performed the injection or escalation.
+- Remove the account from privileged groups and disable it if the compromise is confirmed.
+- Revoke the account's sessions so any token minted with elevated rights stops working.
+- Do not restore the account's privileges until the exploited vulnerability or misconfiguration is fixed.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove persistence created with the elevated privilege.', 'Patch the exploited vulnerability or fix the misconfiguration that enabled escalation.', 'Reset credentials that may have been exposed with elevated access.']
+- Remove persistence created with the elevated privilege.
+- Patch the exploited vulnerability or fix the misconfiguration that enabled escalation.
+- Reset credentials that may have been exposed with elevated access.
 
 ## 18. Recovery Procedure
 
-- ['Restore the account to its correct privilege level and verify with the owner.', 'Re-run the relevant detection to confirm it no longer fires on legitimate activity.', 'Monitor the account and host for 14 days.']
+- Restore the account to its correct privilege level and verify with the owner.
+- Re-run the relevant detection to confirm it no longer fires on legitimate activity.
+- Monitor the account and host for 14 days.
 
 ## 19. Escalation Requirements
 
@@ -158,7 +165,6 @@ Notify the identity / infrastructure owner before removing a privilege that migh
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -169,22 +175,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Patch the exploited vulnerability and re-scan to confirm it is closed — an unpatched privilege-escalation path will be used again.
+- Review who holds local admin and privileged-group membership; remove what is not needed.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

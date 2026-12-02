@@ -125,17 +125,24 @@ flowchart TD
 
 ## 16. Containment Procedure
 
-
+- Purge the message from every mailbox it reached, including shared mailboxes and archives — confirm the purge count matches the delivery count from triage.
+- Block the sender domain, the landing URLs, and the attachment hash at the email gateway.
+- For anyone who clicked or submitted credentials: reset the password and revoke all active sessions, then open Playbook 07 for the account.
+- Isolate any host where an attachment was opened, via EDR, until the host is checked (Playbook 03 if malware is found).
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Confirm the campaign is fully purged from all mailboxes, including shared mailboxes and archives.', 'Remove any rules the attacker created in affected mailboxes (inbox rules forwarding mail externally).', 'Remove any malicious files and persistence found on affected hosts.']
+- Confirm the campaign is fully purged from all mailboxes, including shared mailboxes and archives.
+- Remove any rules the attacker created in affected mailboxes (inbox rules forwarding mail externally).
+- Remove any malicious files and persistence found on affected hosts.
 
 ## 18. Recovery Procedure
 
-- ['Restore normal mail flow and confirm the gateway block rules do not block legitimate mail.', 'Confirm affected users can sign in with new credentials and MFA.', 'Monitor affected accounts and hosts for 72 hours for follow-on activity.']
+- Restore normal mail flow and confirm the gateway block rules do not block legitimate mail.
+- Confirm affected users can sign in with new credentials and MFA.
+- Monitor affected accounts and hosts for 72 hours for follow-on activity.
 
 ## 19. Escalation Requirements
 
@@ -157,7 +164,6 @@ Notify affected users with a short, factual message (what happened, what to do, 
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -168,22 +174,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Block newly-registered domains impersonating internal services at the gateway by default, not only on reputation.
+- Review how fast users report: track report-button usage and time-to-report, and follow up where reporting is slow.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

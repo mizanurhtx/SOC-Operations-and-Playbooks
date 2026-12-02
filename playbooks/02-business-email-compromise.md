@@ -126,17 +126,24 @@ instructions changed?}
 
 ## 16. Containment Procedure
 
-
+- Disable the compromised mailbox and revoke all its sessions and tokens so the attacker loses access immediately.
+- Remove anything the attacker set up in the mailbox: inbox rules, delegate access, and OAuth app consents granted during the compromise.
+- If money moved or was requested: tell Finance at once and ask the bank to recall or hold the payment — this is time-critical.
+- Block the sender domains and any lookalike domains used in the fraud at the email gateway.
 
 **Authorisation rule:** an analyst may isolate a single standard workstation and block a known-malicious indicator. Isolating a server, disabling a privileged account, taking a service offline, or blocking a shared business service requires SOC-lead (or incident-commander) approval. Record the approver and time in the ticket.
 
 ## 17. Eradication Procedure
 
-- ['Remove any persistence: malicious inbox rules, delegate access granted by the attacker, OAuth app consents granted during the compromise.', 'Confirm no other accounts were compromised with the same credentials or from the same source IPs.', 'Reset credentials for any service the attacker accessed.']
+- Remove any persistence: malicious inbox rules, delegate access granted by the attacker, OAuth app consents granted during the compromise.
+- Confirm no other accounts were compromised with the same credentials or from the same source IPs.
+- Reset credentials for any service the attacker accessed.
 
 ## 18. Recovery Procedure
 
-- ['Restore the mailbox to its pre-incident rule set and confirm with the user.', 'Re-enable the account only after password reset, MFA verification, and SOC sign-off.', 'Notify recipients of fraudulent mail and, where funds moved, work with Finance and the bank on recall.']
+- Restore the mailbox to its pre-incident rule set and confirm with the user.
+- Re-enable the account only after password reset, MFA verification, and SOC sign-off.
+- Notify recipients of fraudulent mail and, where funds moved, work with Finance and the bank on recall.
 
 ## 19. Escalation Requirements
 
@@ -158,7 +165,6 @@ Finance is the first call when money is involved. Keep the account owner informe
 - Retain evidence per the organisation's retention policy and any legal-hold instruction.
 - If law enforcement or legal counsel is involved, follow their instructions before any deletion.
 
-
 ## 22. Lessons Learned
 
 Hold a lessons-learned review within 5 business days of closure. Record:
@@ -169,22 +175,20 @@ Hold a lessons-learned review within 5 business days of closure. Record:
 - What to change: detection, process, training, or configuration.
 - Owner and due date for every action item.
 
-
-
 ## 23. Post-Incident Recommendations
 
+- Add an alert for external mailbox forwarding rules and new delegate access — both are classic BEC persistence.
+- Make Finance payment changes require a callback to a known number; email-only payment instructions should not be actionable.
 - Update the relevant detection rule or alert threshold based on findings.
 - Close identified control gaps and verify the fix.
 - Add confirmed IOCs to blocklists / watchlists where appropriate.
 - Brief affected teams; run targeted user awareness where user action was a factor.
 - Update this playbook if any step proved wrong, missing, or unclear.
 
-
 ## 24. References
 
-- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. https://csrc.nist.gov/pubs/sp/800/61/r3/final
-- NIST Cybersecurity Framework (CSF) 2.0 — NIST. https://www.nist.gov/cyberframework
-- MITRE ATT&CK Enterprise — https://attack.mitre.org/
-- CIS Critical Security Controls v8.1 — Center for Internet Security. https://www.cisecurity.org/controls
-- CISA — Incident Response guidance. https://www.cisa.gov/topics/cybersecurity-best-practices
-
+- NIST SP 800-61 Rev. 3, *Incident Handling Guide* — NIST CSRC. <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
+- NIST Cybersecurity Framework (CSF) 2.0 — NIST. <https://www.nist.gov/cyberframework>
+- MITRE ATT&CK Enterprise — <https://attack.mitre.org/>
+- CIS Critical Security Controls v8.1 — Center for Internet Security. <https://www.cisecurity.org/controls>
+- CISA — Incident Response guidance. <https://www.cisa.gov/topics/cybersecurity-best-practices>

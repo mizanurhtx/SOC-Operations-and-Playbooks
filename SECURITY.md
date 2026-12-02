@@ -23,9 +23,10 @@ publicly before the issue has been addressed.
 
 ## Repository Hygiene
 
-- No secrets are committed. Example configuration uses `.env.example` files
-  with placeholder values only.
+- No secrets are committed. This repository has no configuration files that
+  take secrets; the only code is the two Python checkers in `tools/`, which
+  read Markdown files and take no credentials.
 - Dependencies are pinned or constrained and reviewed with Dependabot where
   applicable.
-- GitHub secret scanning and push protection should be enabled on the published
-  repository (a post-publication step for the owner).
+- GitHub secret scanning and push protection are enabled on the published
+  repository (verified 2026-12-01).

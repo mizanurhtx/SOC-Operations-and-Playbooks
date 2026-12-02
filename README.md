@@ -1,5 +1,7 @@
 # SOC Operations and Incident Response Playbooks
 
+[![CI](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks/actions/workflows/ci.yml)
+
 A professional collection of practical SOC operational procedures and incident
 response playbooks — built to be used, not just read.
 
@@ -73,7 +75,7 @@ Falcon, Cisco Umbrella) are examples of the *class* of tool, not a requirement.
 |---|---|
 | Documentation | Markdown, Mermaid |
 | Frameworks | NIST CSF 2.0, NIST SP 800-61 Rev. 3, MITRE ATT&CK Enterprise, CIS Controls v8.1 |
-| Validation | Markdown lint (GitHub Actions), manual review |
+| Validation | Markdown lint + playbook structure check (GitHub Actions), local checker (`tools/playbook_check.py`) + pytest, manual review |
 | Version control | Git / GitHub |
 
 ## 7. Repository Structure
@@ -114,7 +116,15 @@ SOC-Operations-and-Playbooks/
 │   └── case-03-business-email-compromise.md
 ├── diagrams/
 │   └── incident-response-workflow.md
-└── .github/workflows/markdown-lint.yml
+├── tools/
+│   ├── playbook_check.py
+│   └── check_structure.py
+├── tests/
+│   └── test_playbook_check.py
+├── requirements-dev.txt
+└── .github/workflows/
+    ├── ci.yml
+    └── markdown-lint.yml
 ```
 
 ## 8. Installation Instructions
@@ -125,9 +135,6 @@ any Markdown reader or editor:
 ```powershell
 git clone https://github.com/mizanurhtx/SOC-Operations-and-Playbooks.git
 ```
-
-(Replace `mizanurhtx` with the real GitHub username once published. Until then,
-the files are available locally in this workspace.)
 
 On Windows, VS Code with a Mermaid preview extension renders the decision-tree
 diagrams; on the GitHub web UI, Mermaid renders natively.
@@ -167,6 +174,23 @@ screenshots: screenshots of a SOC console would show either a real environment
 (which must not be published) or a fabricated one (which must not be presented
 as real). The synthetic cases are text timelines, not screenshots.
 
+### Incident lifecycle (NIST SP 800-61 Rev. 3)
+
+```mermaid
+flowchart TD
+    A[Preparation<br/>Playbooks, contacts, baselines] --> B[Detection & Analysis<br/>Triage §10, severity §7]
+    B --> C{Confirmed incident?}
+    C -->|No| D[False positive: record evidence §14, close, tune detection]
+    C -->|Yes| E[Containment §16<br/>Within authorisation — see escalation-matrix.md]
+    E --> F[Eradication §17<br/>Remove cause and persistence]
+    F --> G[Recovery §18<br/>Restore from clean sources, verify]
+    G --> H[Post-incident §22-23<br/>Lessons learned, playbook & detection updates]
+    H --> A
+```
+
+The full workflow, the analyst's alert-to-closure view, and the human
+approval points are in `diagrams/incident-response-workflow.md`.
+
 ## 12. Testing Instructions
 
 See [TESTING.md](TESTING.md). In short: playbooks are **documentation only**.
@@ -174,6 +198,29 @@ What was checked is structural validation (all 24 sections present in all 12
 playbooks, Mermaid fences balanced, MITRE IDs verified against ATT&CK, no
 placeholder text) plus a content review against the cited sources. They have
 **not** been exercised in a live incident or a production SOC.
+
+The section check is now automated — `tools/playbook_check.py` (standard
+library only) verifies every playbook has all 24 required sections, and
+`tests/test_playbook_check.py` covers it with pytest:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python tools/playbook_check.py
+.venv/bin/python -m pytest tests/ -q
+```
+
+Last run (2026-12-01): `12/12 playbooks passed`, pytest `7 passed`.
+
+**Continuous Integration.** Every push and pull request runs
+`.github/workflows/ci.yml`: `tools/check_structure.py` verifies all 12
+playbooks still have the 24 required sections, in order. A separate
+`markdown-lint.yml` workflow lints the Markdown and fails on placeholder
+text (TODO, FIXME, Lorem ipsum). Run the structure check locally with:
+
+```bash
+python tools/check_structure.py
+```
 
 ## 13. Security Considerations
 
@@ -223,3 +270,47 @@ MIT — see [LICENSE](LICENSE).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions must cite an authoritative
 source for any technical claim and must not introduce real data or invented results.
+
+## Run it — playbook checker
+
+`tools/playbook_check.py` checks every playbook in `playbooks/` for the 24
+required sections (the exact heading list is in the script, derived from the
+playbooks themselves). It needs nothing but Python 3.8+.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python tools/playbook_check.py
+```
+
+Real output from this repository (2026-12-01):
+
+```text
+OK   01-phishing-email-investigation.md
+OK   02-business-email-compromise.md
+OK   03-malware-detection-and-endpoint-containment.md
+OK   04-ransomware-incident-response.md
+OK   05-suspicious-powershell-execution.md
+OK   06-brute-force-authentication-attempts.md
+OK   07-account-compromise.md
+OK   08-privilege-escalation.md
+OK   09-suspicious-outbound-network-traffic.md
+OK   10-critical-exploited-vulnerability.md
+OK   11-suspicious-dns-activity.md
+OK   12-potential-data-exfiltration.md
+12/12 playbooks passed
+```
+
+Exit code 0 when all pass, 1 when any file is missing, mis-titled, or
+duplicates a section — for example, checking a single broken file:
+
+```bash
+.venv/bin/python tools/playbook_check.py playbooks/04-ransomware-incident-response.md
+```
+
+To run the checker's own tests:
+
+```bash
+.venv/bin/python -m pytest tests/ -q
+# 7 passed
+```

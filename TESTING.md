@@ -91,3 +91,40 @@ EOF
    decision tree renders.
 4. After the first CI run, record the result here and update the classification
    of the workflow and diagrams accordingly.
+
+## 7. Playbook Checker — `tools/playbook_check.py` (2026-12-01)
+
+The section check from §1 (check 1) is now a runnable tool instead of a
+one-off grep. `tools/playbook_check.py` is standard library only; it reads
+the `## N. Title` headings from each playbook and reports missing,
+mis-titled, or duplicated sections. `tests/test_playbook_check.py` covers
+it (fixtures plus a check against the real playbooks).
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python tools/playbook_check.py
+.venv/bin/python -m pytest tests/ -q
+```
+
+Results on this repository (2026-12-01, exit code 0):
+
+```text
+OK   01-phishing-email-investigation.md
+OK   02-business-email-compromise.md
+OK   03-malware-detection-and-endpoint-containment.md
+OK   04-ransomware-incident-response.md
+OK   05-suspicious-powershell-execution.md
+OK   06-brute-force-authentication-attempts.md
+OK   07-account-compromise.md
+OK   08-privilege-escalation.md
+OK   09-suspicious-outbound-network-traffic.md
+OK   10-critical-exploited-vulnerability.md
+OK   11-suspicious-dns-activity.md
+OK   12-potential-data-exfiltration.md
+12/12 playbooks passed
+```
+
+pytest: `7 passed`. A deliberately broken fixture (two sections removed)
+exits 1 and names the missing sections, so the check fails loudly instead
+of silently passing.

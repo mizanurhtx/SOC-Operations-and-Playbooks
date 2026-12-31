@@ -1,6 +1,7 @@
 name: Markdown Lint
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -12,23 +13,29 @@ permissions:
 jobs:
   markdown-lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
 
       - name: Lint Markdown files
         # Config in .markdownlint.json: MD013 (80-char line limit) and MD060
         # (table pipe spacing) are off — this repo's tables and source URLs
         # do not fit an 80-column limit, and the tables render fine on GitHub.
-        uses: DavidAnson/markdownlint-cli2-action@v16
+        uses: DavidAnson/markdownlint-cli2-action@b4c9feab76d8025d1e83c653fa3990936df0e6c8
         with:
           globs: "**/*.md"
 
   check-placeholders:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
 
       - name: Fail on TODO / placeholder text
         # TESTING.md is excluded: it documents this check and quotes the

@@ -10,7 +10,7 @@
 ## Rules
 
 1. **When in doubt, classify one level higher.** The SOC lead downgrades; an analyst never downgrades a SEV-1 or SEV-2 alone.
-2. **A successful login after a brute-force attempt is not a brute-force incident** — it is an account compromise (Playbook 07) and is at least SEV-2.
+2. **A successful login after repeated failures warrants investigation.** Correlate account, device, source, MFA and user confirmation. Use Playbook 07 and escalate suspected compromise to at least SEV-2 while verifying the activity.
 3. **Any confirmed ransomware is SEV-1** regardless of host count.
 4. **Any confirmed exfiltration of regulated or customer data is SEV-1** regardless of volume.
 5. Severity is reviewed at every shift handover and after each major new finding.

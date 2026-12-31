@@ -1,0 +1,14 @@
+{
+  "id": "INC-2026-0041",
+  "severity": "SEV-2",
+  "severity_reason": "One account at risk with suspicious sign-in activity and a limited known scope.",
+  "owner": "Analyst A",
+  "status": "Investigating",
+  "summary": "The gateway recorded 14 deliveries and three clicks. Confirm the account owner's activity with an independent contact method.",
+  "evidence": [
+    "Case 01 / gateway delivery and click records",
+    "Case 01 / identity provider sign-in at 08:54 UTC"
+  ],
+  "notified": ["soc_lead", "service_owner"],
+  "next_action": "Review active sessions, confirm the sign-in and obtain containment approval."
+}

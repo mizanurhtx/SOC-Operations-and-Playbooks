@@ -11,7 +11,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def write_playbook(tmp_path, sections):
     path = tmp_path / "playbook.md"
-    path.write_text("\n".join(f"## {n}. {t}" for n, t in sections) + "\n")
+    path.write_text("\n".join(f"## {n}. {t}\nContent" for n, t in sections) + "\n")
     return str(path)
 
 
@@ -66,3 +66,12 @@ def test_main_exit_codes(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "FAIL broken.md" in out
     assert "missing section: ## 16. Containment Procedure" in out
+
+
+def test_out_of_order_and_empty_sections(tmp_path):
+    path = write_playbook(tmp_path, reversed(playbook_check.REQUIRED_SECTIONS))
+    with open(path, "a") as stream:
+        stream.write("## 25. Blank\n")
+    errors = playbook_check.check_file(path)
+    assert "empty section: 25" in errors
+    assert "numbered sections are out of order" in errors

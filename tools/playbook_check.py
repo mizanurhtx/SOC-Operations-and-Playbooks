@@ -66,6 +66,23 @@ def check_file(path):
     """Return a list of problems found in one playbook file (empty = pass)."""
     headings = read_headings(path)
     problems = []
+    numbers = [number for number, _ in headings]
+    if numbers != sorted(numbers):
+        problems.append("numbered sections are out of order")
+    if set(numbers) - dict(REQUIRED_SECTIONS).keys():
+        problems.append("unexpected section number")
+    with open(path, encoding="utf-8") as stream:
+        section = None
+        for line in stream:
+            match = HEADING_RE.match(line)
+            if match:
+                if section is not None:
+                    problems.append(f"empty section: {section}")
+                section = match.group(1)
+            elif line.strip():
+                section = None
+        if section is not None:
+            problems.append(f"empty section: {section}")
     seen = {}
     for number, title in headings:
         if number in seen:
